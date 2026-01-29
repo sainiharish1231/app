@@ -46,6 +46,7 @@ export interface MaterialTransaction {
   orderId: string;
   transactionType: TransactionType;
   description?: string;
+  items?: string; // JSON string of items
   createdAt: string;
   orderDetails?: Order;
 }
