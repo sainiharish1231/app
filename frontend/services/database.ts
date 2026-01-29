@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
-import * as SQLite from 'expo-sqlite';
 
-let db: SQLite.SQLiteDatabase | null = null;
+let db: any = null;
+let SQLite: any = null;
 let inMemoryData: any = {
   parties: [],
   orders: [],
@@ -14,6 +14,7 @@ export const initDatabase = async () => {
   try {
     // Only use SQLite on native platforms
     if (Platform.OS !== 'web') {
+      SQLite = await import('expo-sqlite');
       db = await SQLite.openDatabaseAsync('partymanager.db');
       
       // Create tables
